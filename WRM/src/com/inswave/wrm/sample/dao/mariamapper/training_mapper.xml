@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inswave.wrm.sample.dao.TrainingDao">
+	<select id="selectProducts" parameterType="Map" resultType="Map">
+	    SELECT
+	        ROW_NUMBER() OVER (ORDER BY prod_cd) AS NO,
+	        prod_cd AS PROD_CD,
+	        prod_nm AS PROD_NM,
+	        prod_price AS PROD_PRICE
+	    FROM tb_product
+	    WHERE 1 = 1
+	    <if test="PROD_CD != null and PROD_CD != ''">
+	        AND prod_cd = #{PROD_CD}
+	    </if>
+	</select>
+ 
+ 	<select id="selectProductsBasic" parameterType="Map" resultType="Map">
+	    SELECT
+	        prod_cd AS PROD_CD,
+	        prod_nm AS PROD_NM
+	    FROM tb_product
+	</select>
+	<select id="selectOrders" parameterType="Map" resultType="Map">
+	    SELECT
+	        ROW_NUMBER() OVER (ORDER BY O.order_date DESC) AS NO,
+	        O.store_cd AS STORE_CD,
+	        S.store_nm AS STORE_NAME,
+	        P.prod_nm AS PRODUCT_NAME,
+	        P.prod_cd AS PRODUCT_CD,
+	        O.order_cd AS ORDER_CODE,
+	        O.order_date AS ORDER_DATE,
+	        P.prod_price AS PRICE,
+	        O.order_count AS COUNT,
+	        (P.prod_price * O.order_count) AS TOTAL_PRICE
+	    FROM tb_order O
+	    INNER JOIN tb_store S ON O.store_cd = S.store_cd
+	    INNER JOIN tb_product P ON O.prod_cd = P.prod_cd
+	    WHERE 1=1
+	    <if test="STORE_CD != null and STORE_CD != ''">
+	        AND O.store_cd = #{STORE_CD}
+	    </if>
+	    <if test="PROD_CD != null and PROD_CD != ''">
+	        AND O.prod_cd = #{PROD_CD}
+	    </if>
+	    <if test="ORDER_DATE != null and ORDER_DATE != ''">
+	        AND O.order_date = #{ORDER_DATE}
+	    </if>
+	    ORDER BY O.order_date DESC
+	</select>
+	
+	<insert id="insertOrder" parameterType="map">
+	    INSERT INTO tb_order (
+	        order_cd,
+	        prod_cd,
+	        store_cd,
+	        order_count,
+	        order_price,
+	        order_date
+	    )
+	    SELECT
+	        CONCAT('OD', LPAD(IFNULL(MAX(CAST(SUBSTRING(order_cd, 3) AS UNSIGNED)), 0) + 1, 4, '0')),
+	        #{PROD_CD},
+	        #{STORE_CD},
+	        #{ORDER_COUNT},
+	        (SELECT prod_price FROM tb_product WHERE prod_cd = #{PROD_CD}),
+	        #{ORDER_DATE}
+	    FROM tb_order
+	    UNION ALL
+	    SELECT
+	        'OD0001',
+	        #{PROD_CD},
+	        #{STORE_CD},
+	        #{ORDER_COUNT},
+	        (SELECT prod_price FROM tb_product WHERE prod_cd = #{PROD_CD}),
+	        #{ORDER_DATE}
+	    WHERE NOT EXISTS (SELECT 1 FROM tb_order);
+	</insert>
+	
+	<update id="decreaseStoreCount" parameterType="map">
+		UPDATE tb_store_house
+		SET store_count  = store_count -  #{ORDER_COUNT}
+		WHERE store_cd = #{STORE_CD} AND prod_cd = #{PROD_CD}
+	</update>
+		
+	
+	<update id="updateOrderCount" parameterType="map">
+	    UPDATE tb_order
+	    SET order_count = #{NEW_COUNT}
+	    WHERE order_cd = #{ORDER_CODE}
+	</update>
+	
+<!-- ================= STORE ================= -->
+    <select id="selectStores" parameterType="map" resultType="map">
+        SELECT store_cd AS STORE_CD, store_nm AS STORE_NM
+        FROM tb_store
+    </select>
+ 
+    <select id="selectStoreCount" parameterType="map" resultType="map">
+        SELECT store_count AS STORE_COUNT
+        FROM tb_store_house
+        WHERE store_cd = #{STORE_CD}
+          AND prod_cd = #{PROD_CD}
+    </select>
+ 
+	<update id="updateStoreStock" parameterType="map">
+	    UPDATE tb_store_house
+	    SET store_count = store_count + #{DIFF}
+	    WHERE store_cd = #{STORE_CD}
+	      AND prod_cd = #{PROD_CD}
+	</update>
+	<select id="selectOrderByCode" parameterType="string" resultType="map">
+	    SELECT order_cd AS ORDER_CD, store_cd AS STORE_CD, prod_cd AS PROD_CD, order_count AS ORDER_COUNT
+	    FROM tb_order
+	    WHERE order_cd = #{ORDER_CODE}
+	</select>
+	
+	<select id="selectIncomeList" resultType="java.util.Map" parameterType="java.util.Map">
+		SELECT
+			A.STORE_CD,
+			B.STORE_NM,
+			(SELECT C.PROD_NM FROM tb_product C WHERE C.PROD_CD = A.PROD_CD01) AS PROD_NM01,
+			A.ORDER_COUNT01,
+			A.ORDER_PRICE01,
+			A.ORDER_DATE01,
+			(SELECT C.PROD_NM FROM tb_product C WHERE C.PROD_CD = A.PROD_CD02) AS PROD_NM02,
+			A.ORDER_COUNT02,
+			A.ORDER_PRICE02,
+			A.ORDER_DATE02,
+			(SELECT C.PROD_NM FROM tb_product C WHERE C.PROD_CD = A.PROD_CD03) AS PROD_NM03,
+			A.ORDER_COUNT03,
+			A.ORDER_PRICE03,
+			A.ORDER_DATE03
+		FROM (
+			SELECT
+				A.STORE_CD,
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(DATE(#{endDate}), '%Y%m'), A.PROD_CD, NULL) AS PROD_CD01,
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(DATE(#{endDate}), '%Y%m'), A.ORDER_COUNT, NULL) AS ORDER_COUNT01,
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(DATE(#{endDate}), '%Y%m'), A.ORDER_PRICE, NULL) AS ORDER_PRICE01,
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(DATE(#{endDate}), '%Y%m'), A.ORDER_DATE, NULL) AS ORDER_DATE01,
+				
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(ADDDATE(DATE(#{endDate}), INTERVAL -1 MONTH), '%Y%m'), A.PROD_CD, NULL) AS PROD_CD02,
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(ADDDATE(DATE(#{endDate}), INTERVAL -1 MONTH), '%Y%m'), A.ORDER_COUNT, NULL) AS ORDER_COUNT02,
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(ADDDATE(DATE(#{endDate}), INTERVAL -1 MONTH), '%Y%m'), A.ORDER_PRICE, NULL) AS ORDER_PRICE02,
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(ADDDATE(DATE(#{endDate}), INTERVAL -1 MONTH), '%Y%m'), A.ORDER_DATE, NULL) AS ORDER_DATE02,
+				
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(ADDDATE(DATE(#{endDate}), INTERVAL -2 MONTH), '%Y%m'), A.PROD_CD, NULL) AS PROD_CD03,
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(ADDDATE(DATE(#{endDate}), INTERVAL -2 MONTH), '%Y%m'), A.ORDER_COUNT, NULL) AS ORDER_COUNT03,
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(ADDDATE(DATE(#{endDate}), INTERVAL -2 MONTH), '%Y%m'), A.ORDER_PRICE, NULL) AS ORDER_PRICE03,
+				IF(DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m') = DATE_FORMAT(ADDDATE(DATE(#{endDate}), INTERVAL -2 MONTH), '%Y%m'), A.ORDER_DATE, NULL) AS ORDER_DATE03
+			FROM TB_ORDER A
+			WHERE 1=1
+			<if test="storeCd != null and storeCd != ''" >
+				AND A.STORE_CD = #{storeCd}
+			</if>
+			AND DATE_FORMAT(DATE(A.ORDER_DATE), '%Y%m%d')
+				BETWEEN DATE_FORMAT(DATE(#{startDate}), '%Y%m%d')
+				AND DATE_FORMAT(DATE(#{endDate}), '%Y%m%d')
+		) AS A
+		INNER JOIN tb_store B ON A.STORE_CD = B.STORE_CD
+		ORDER BY A.STORE_CD ASC
+	</select>
+ 
+	
+	<!-- Store House 등록 -->
+	<select id="selectStoreHouse" parameterType="map" resultType="map">
+	    SELECT
+	        sh.store_cd AS STORE_CD,
+	        s.store_nm AS STORE_NM,
+	        sh.prod_cd AS PROD_CD,
+	        p.prod_nm AS PROD_NM,
+	        sh.store_count AS STORE_COUNT
+	    FROM tb_store_house sh
+	    INNER JOIN tb_store s ON sh.store_cd = s.store_cd
+	    INNER JOIN tb_product p ON sh.prod_cd = p.prod_cd
+	    WHERE 1=1
+	    <if test="STORE_CD != null and STORE_CD != ''">
+	        AND sh.store_cd = #{STORE_CD}
+	    </if>
+	    <if test="SEARCH_PROD_CD != null and SEARCH_PROD_CD != ''">
+	        AND sh.prod_cd LIKE CONCAT('%', #{SEARCH_PROD_CD}, '%')
+	    </if>
+	    <if test="SEARCH_PROD_NM != null and SEARCH_PROD_NM != ''">
+	        AND p.prod_nm LIKE CONCAT('%', #{SEARCH_PROD_NM}, '%')
+	    </if>
+	</select>
+	<select id="selectOneStoreHouse" parameterType="map" resultType="map">
+	    SELECT * FROM tb_store_house
+	    WHERE PROD_CD = #{PROD_CD} AND STORE_CD = #{STORE_CD}
+	</select>
+	<insert id="insertStoreHouse" parameterType="map">
+	    INSERT INTO tb_store_house (store_cd, prod_cd, store_count)
+	    VALUES (#{STORE_CD}, #{PROD_CD}, #{STORE_COUNT})	
+	</insert>
+	
+	<!-- Store House 수량만 수정 -->
+	<update id="updateStoreHouseCount" parameterType="map">
+	    UPDATE tb_store_house
+	    SET store_count = #{STORE_COUNT}
+	    WHERE store_cd = #{STORE_CD} AND prod_cd = #{PROD_CD}
+	</update>
+	
+	<!-- Store House 삭제 -->
+	<delete id="deleteStoreHouse" parameterType="map">
+	    DELETE FROM tb_store_house
+	    WHERE store_cd = #{STORE_CD} AND prod_cd = #{PROD_CD}
+	</delete>
+	
+	<delete id="deleteStoreHouseBatch" parameterType="list">
+	    DELETE FROM tb_store_house
+	    WHERE (store_cd, prod_cd) IN
+	    <foreach collection="list" item="item" open="(" separator="," close=")">
+	        (#{item.STORE_CD}, #{item.PROD_CD})
+	    </foreach>
+	</delete>
+	<!-- Product 등록 -->
+	    <select id="selectOneProduct" parameterType="map" resultType="map">
+        SELECT *
+        FROM tb_product
+        WHERE PROD_CD = #{PROD_CD}
+    </select>
+
+    <insert id="insertProduct" parameterType="map">
+        INSERT INTO tb_product (PROD_CD, PROD_NM, PROD_PRICE)
+        VALUES (#{PROD_CD}, #{PROD_NM}, #{PROD_PRICE})
+    </insert>
+
+    <update id="updateProduct" parameterType="map">
+        UPDATE tb_product
+        SET PROD_NM = #{PROD_NM},
+            PROD_PRICE = #{PROD_PRICE}
+        WHERE PROD_CD = #{PROD_CD}
+    </update>
+
+    <delete id="deleteProduct" parameterType="map">
+        DELETE FROM tb_product
+        WHERE PROD_CD = #{PROD_CD}
+    </delete>
+	<!-- find by prod_cd -->
+	<select id="searchProductByProdCd" parameterType="map" resultType="map">
+	    SELECT prod_cd AS PROD_CD, prod_nm AS PROD_NM, prod_price AS PROD_PRICE
+	    FROM tb_product
+	    <where>
+	        <if test="keyword != null and keyword != ''">
+	            prod_cd LIKE CONCAT('%', #{keyword}, '%')
+	        </if>
+	    </where>
+	</select>
+	<!-- find by prod_nm -->
+	<select id="searchProductByProdNm" parameterType="map" resultType="map">
+	    SELECT prod_cd AS PROD_CD, prod_nm AS PROD_NM, prod_price AS PROD_PRICE
+	    FROM tb_product
+	    <where>
+	        <if test="keyword != null and keyword != ''">
+	            prod_nm LIKE CONCAT('%', #{keyword}, '%')
+	        </if>
+	    </where>
+	</select>
+
+</mapper>

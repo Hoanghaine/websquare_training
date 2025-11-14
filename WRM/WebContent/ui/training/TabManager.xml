@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_vertical_guides="304" meta_horizontal_guides="">
+        <w2:type>COMPONENT</w2:type>
+        <w2:buildDate/>
+        <w2:MSA/>
+        <xf:model>
+        	<w2:dataCollection baseNode="map">
+        		<w2:dataList baseNode="list" id="dlt_stores" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="STORE_CD" name="name1"></w2:column>
+        				<w2:column dataType="text" id="STORE_NM" name="name2"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataMap baseNode="map" id="dma_storeHouse">
+        			<w2:keyInfo>
+        				<w2:key id="STORE_CD" name="name1" dataType="text"></w2:key>
+        				<w2:key id="KEYWORD" name="name2" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_product">
+        			<w2:keyInfo>
+        				<w2:key id="KEYWORD" name="name1" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_storeHouse" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="STORE_CD" name="name1" dataType="text"></w2:column>
+        				<w2:column id="STORE_NM" name="name2" dataType="text"></w2:column>
+        				<w2:column id="STORE_COUNT" name="name5" dataType="text"></w2:column>
+        				<w2:column id="PROD_NM" name="name5" dataType="text"></w2:column>
+        				<w2:column id="PROD_CD" name="name6" dataType="text"></w2:column>
+        				<w2:column id="CHK" name="name7" dataType="text"></w2:column>
+        				<w2:column id="rowStatus" name="name8" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_product" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="PROD_CD" name="name1" dataType="text"></w2:column>
+        				<w2:column id="PROD_NM" name="name2" dataType="text"></w2:column>
+        				<w2:column id="PROD_PRICE" name="name3" dataType="text"></w2:column>
+        				<w2:column id="CHK" name="name4" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_product_basic" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="PROD_CD" name="name1" dataType="text"></w2:column>
+        				<w2:column id="PROD_NM" name="name2" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataMap baseNode="map" id="dma_addStoreHouse">
+        			<w2:keyInfo>
+        				<w2:key id="STORE_CD" name="name1" dataType="text"></w2:key>
+        				<w2:key id="PROD_CD" name="name2" dataType="text"></w2:key>
+        				<w2:key id="STORE_COUNT" name="name3" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_deleteList">
+        			<w2:keyInfo>
+        				<w2:key id="deleteList" name="name1" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_updateList">
+        			<w2:keyInfo>
+        				<w2:key id="updateList" name="name1" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_addProduct">
+        			<w2:keyInfo>
+        				<w2:key id="PROD_CD" name="name1" dataType="text"></w2:key>
+        				<w2:key id="PROD_NM" name="name2" dataType="text"></w2:key>
+        				<w2:key id="PROD_PRICE" name="name3" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        	</w2:dataCollection>
+        	<w2:workflowCollection />
+        	<xf:submission id="sbm_getStores" ref="" target="data:json,dlt_stores" action="/training/stores" method="get"
+        		mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+        		processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getStores_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_getStoreHouse" ref="data:json,dma_storeHouse" target="data:json,dlt_storeHouse"
+        		action="/training/store-house/search" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+        		errorHandler="" customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getStoreHouse_submitdone" ev:submiterror=""
+        		abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_getProducts" ref="data:json,dma_product" target="data:json,dlt_product" action="/training/product/search"
+        		method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+        		mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getProducts_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_getProductBasic" ref="" target="data:json,dlt_product_basic" action="/training/product-basic"
+        		method="get" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+        		mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getProductBasic_submitdone" ev:submiterror=""
+        		abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_addStoreHouse" ref="data:json,dma_addStoreHouse" target="" action="/training/store-house" method="post"
+        		mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+        		processMsg="" ev:submit="" ev:submitdone="scwin.sbm_addStoreHouse_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_deleteStoreHouse" ref="data:json,dma_deleteList" target="" action="/training/store-house/batch-delete"
+        		method="delete" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+        		mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_deleteStoreHouse_submitdone" ev:submiterror=""
+        		abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_updateStoreHouse" ref='data:json,["dma_updateList","dma_updateList"]' target=""
+        		action="/training/store-house/batch-update" method="put" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+        		errorHandler="" customHandler="" mode="asynchronous" processMsg="" ev:submit=""
+        		ev:submitdone="scwin.sbm_updateStoreHouse_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_addProduct" ref="data:json,dma_addProduct" target="" action="/training/product" method="post"
+        		mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+        		processMsg="" ev:submit="" ev:submitdone="scwin.sbm_addProduct_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_updateProduct" ref="data:json,dma_updateList" target="" action="/training/product/batch-update"
+        		method="put" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+        		mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_updateProduct_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_deleteProduct" ref="data:json,dma_deleteList" target="" action="/training/product/batch-delete"
+        		method="delete" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+        		mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_deleteProduct_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        </xf:model>
+        <w2:layoutInfo/>
+        <w2:publicInfo method=""/>
+        <script lazy="false" type="text/javascript"><![CDATA[scwin.onpageload = function() {
+    dma_searchIncome.set("storeCd", "");
+    dma_searchIncome.set("startDate", "20240225");
+    dma_searchIncome.set("endDate", "20240328");
+ 
+    if (!scwin.validateDateRange(dma_searchIncome.get("startDate"), dma_searchIncome.get("endDate"))) {
+        alert("Invalid period. The date range must be within 3 months.");
+        return;
+    }
+ 
+    com.sbm.execute(sbm_getStores);
+    com.sbm.execute(sbm_getIncome);
+};
+
+function getYearMonthKeys(startDate, endDate) {
+    let startYear = parseInt(startDate.substring(0, 4), 10);
+    let startMonth = parseInt(startDate.substring(4, 6), 10);
+    let endYear = parseInt(endDate.substring(0, 4), 10);
+    let endMonth = parseInt(endDate.substring(4, 6), 10);
+
+    let keys = [];
+    let year = startYear, month = startMonth;
+    while (year < endYear || (year === endYear && month <= endMonth)) {
+        let key = year + '-' + (month < 10 ? '0' : '') + month;
+        keys.push(key);
+        month++;
+        if (month > 12) {
+            month = 1;
+            year++;
+        }
+    }
+    return keys;
+}
+
+scwin.validateDateRange = function(startDate, endDate) {
+    var start = new Date(startDate.substring(0, 4), startDate.substring(4, 6) - 1, startDate.substring(6, 8));
+    var end = new Date(endDate.substring(0, 4), endDate.substring(4, 6) - 1, endDate.substring(6, 8));
+    var diffMonth = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+    return diffMonth <= 2;
+};
+ 
+scwin.btnSearch_onclick = function() {
+    var storeValue = slt_store.getValue();
+    dma_searchIncome.set("storeCd", storeValue === "all" ? "" : storeValue);
+    
+    if (!scwin.validateDateRange(dma_searchIncome.get("startDate"), dma_searchIncome.get("endDate"))) {
+        alert("Please select a date range within 3 months.");
+        return;
+    }
+ 
+    com.sbm.execute(sbm_getIncome);
+};
+ 
+scwin.sbm_getIncome_submitdone = function(e) {
+    var data = (e.responseJSON && e.responseJSON.dlt_incomeList) ? e.responseJSON.dlt_incomeList : [];
+    if (data.length === 0) return;
+
+    iptTotalRow.setValue(data.length)
+
+    var grouped = {};
+    data.forEach(item => {
+        if (!grouped[item.STORE_CD]) {
+            grouped[item.STORE_CD] = { STORE_CD: item.STORE_CD, STORE_NM: item.STORE_NM, ORDERS: [] };
+        }
+        grouped[item.STORE_CD].ORDERS.push(item);
+    });
+
+    let startDate = dma_searchIncome.get("startDate");
+    let endDate = dma_searchIncome.get("endDate");
+
+    let startYear = parseInt(startDate.substring(0, 4), 10);
+    let startMonth = parseInt(startDate.substring(4, 6), 10);
+    let endYear = parseInt(endDate.substring(0, 4), 10);
+    let endMonth = parseInt(endDate.substring(4, 6), 10);
+
+    let monthLabels = [];
+    let monthIndexes = [];
+    let year = startYear, month = startMonth, i = 1;
+    while (year < endYear || (year === endYear && month <= endMonth)) {
+        let label = year + '-' + (month < 10 ? '0' : '') + month; 
+        let idx = (i < 10 ? '0' : '') + i; 
+        monthLabels.push(label);
+        monthIndexes.push(idx);
+        month++;
+        if (month > 12) {
+            month = 1;
+            year++;
+        }
+        i++;
+    }
+
+    var mergedList = [];
+    var no = 1;
+    for (var storeCd in grouped) {
+        grouped[storeCd].ORDERS.forEach(order => {
+            var row = {
+                NO: no++,
+                STORE_CD: order.STORE_CD,
+                STORE_NM: order.STORE_NM
+            };
+            monthIndexes.forEach(idx => {
+                ["PROD_NM", "ORDER_COUNT", "ORDER_PRICE", "ORDER_DATE"].forEach(field => {
+                    row[field + idx] = order[field + idx] || "";
+                });
+            });
+            mergedList.push(row);
+        });
+    }
+    monthLabels.reverse()
+    scwin.createGridView(mergedList, monthIndexes, monthLabels);
+};
+ 
+scwin.createGridView = function(incomeList, monthIndexes, monthLabels) {
+    console.log(incomeList)
+    var str = [];
+    str.push('<w2:gridView xmlns:w2="http://www.inswave.com/websquare" xmlns:ev="http://www.w3.org/2001/xml-events"');
+    str.push(' checkAllType="false" defaultCellHeight="22" id="grd_income" style="width:100%; height:400px;" autoFit="allColumn"');
+    str.push(' dataList="data:dlt_incomeList">');
+
+    // Header
+    str.push(' <w2:header id="header1">');
+    str.push('  <w2:row id="row_header1">');
+    str.push('   <w2:column id="colNo" value="No" displayMode="label" rowSpan="2" width="40"/>');
+    str.push('   <w2:column id="STORE_CD" value="Store code" displayMode="label" rowSpan="2" width="80"/>');
+    str.push('   <w2:column id="STORE_NM" value="Store name" displayMode="label" rowSpan="2" width="120"/>');
+    monthLabels.forEach(label => {
+        str.push(`   <w2:column id="month${label}" value="${label}" displayMode="label" colSpan="4"/>`);
+    });
+    str.push('  </w2:row>');
+
+    str.push('  <w2:row id="row_header2">');
+    monthIndexes.forEach(idx => {
+        str.push(`   <w2:column id="PROD_NM${idx}" value="Product name" displayMode="label" width="120"/>`);
+        str.push(`   <w2:column id="ORDER_COUNT${idx}" value="Count" displayMode="label" width="60"/>`);
+        str.push(`   <w2:column id="ORDER_PRICE${idx}" value="Total price" displayMode="label" width="80"/>`);
+        str.push(`   <w2:column id="ORDER_DATE${idx}" value="Order date" displayMode="label" width="100"/>`);
+    });
+    str.push('  </w2:row>');
+    str.push(' </w2:header>');
+
+    // Body 
+    str.push(' <w2:gBody id="body1">');
+    str.push('  <w2:row id="row_body1">');
+    str.push('   <w2:column id="NO" value="" displayMode="label" width="40"/>');
+    str.push('   <w2:column id="STORE_CD" value="" displayMode="label" colMerge="true"/>');
+    str.push('   <w2:column id="STORE_NM" value="" displayMode="label" colMerge="true"/>');
+    monthIndexes.forEach(idx => {
+        str.push(`   <w2:column id="PROD_NM${idx}" value="" displayMode="label" width="120"/>`);
+        str.push(`   <w2:column id="ORDER_COUNT${idx}" value="" displayMode="label" width="60" dataType="number"/>`);
+        str.push(`   <w2:column id="ORDER_PRICE${idx}" value="" displayMode="label" width="80"  dataType="float" displayFormat="#,###"/>`);
+        str.push(`   <w2:column id="ORDER_DATE${idx}" value="" displayMode="label" width="100" displayFormat="####-##-##"/>`);
+    });
+    str.push('  </w2:row>');
+    str.push(' </w2:gBody>');
+
+    // Footer
+    str.push(' <w2:footer id="footer1" style="font-weight:bold; background-color:#f0f0f0;">');
+    str.push('  <w2:row id="footerRow">');
+    str.push('   <w2:column id="f_NO" value="Total" displayMode="label" width="40"/>');
+    str.push('   <w2:column id="f_STORE_CD" value="" displayMode="label" width="80"/>');
+    str.push('   <w2:column id="f_STORE_NM" value="" displayMode="label" width="120"/>');
+    monthIndexes.forEach(idx => {
+        str.push(`   <w2:column id="f_PROD_NM${idx}" value="" displayMode="label" width="120"/>`);
+        str.push(`   <w2:column id="f_ORDER_COUNT${idx}" inputType="expression" expression=\'SUM("ORDER_COUNT${idx}")' displayMode="label" width="60" textAlign="right"/>`);
+        str.push(`   <w2:column id="f_ORDER_PRICE${idx}" inputType="expression" expression=\'SUM("ORDER_PRICE${idx}")' displayMode="label" width="80" textAlign="right"/>`);
+        str.push(`   <w2:column id="f_ORDER_DATE${idx}" value="" displayMode="label" width="100"/>`);
+    });
+    str.push('  </w2:row>');
+    str.push(' </w2:footer>');
+    str.push('</w2:gridView>');
+
+    grd_income.setGridStyle(WebSquare.xml.parse(str.join("\n"), true));
+
+    incomeList.forEach(row => {
+        monthIndexes.forEach(idx => {
+            ["PROD_NM", "ORDER_COUNT", "ORDER_PRICE", "ORDER_DATE"].forEach(f => {
+                if (row[f + idx] == null) row[f + idx] = "";    
+            });
+        });
+    });
+
+    dlt_incomeList.setJSON(incomeList);
+};
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+    	<xf:group style="width: 100%;padding: 1rem;box-sizing: border-box;" id="">
+    		<xf:group id=""
+    			style="position:static;display:flex;justify-content:space-between;align-items:center;background-color: #cccc;padding: 1rem 2rem;">
+    			<xf:group id="" style="position:static;display:flex;width:fit-content;height:fit-content;align-items:center;">
+    				<w2:textbox id="" label="Store" style="margin-right: 1rem"></w2:textbox>
+    				<xf:select1 allOption="true" appearance="minimal" chooseOption="" direction="auto" disabled="false"
+    					disabledClass="w2selectbox_disabled" id="slt_store" ref="" style="width: 148px;height: 21px;" submenuSize="auto">
+    					<xf:choices>
+    						<xf:itemset nodeset="data:dlt_stores">
+    							<xf:label ref="STORE_NM"></xf:label>
+    							<xf:value ref="STORE_CD"></xf:value>
+    						</xf:itemset>
+    					</xf:choices>
+    				</xf:select1>
+    			</xf:group>
+    			<xf:group id="" style="position:static;display:flex;width:fit-content;height:fit-content;align-items:center;">
+    				<w2:textbox id="" label="Product" style="margin-right: 1rem;"></w2:textbox>
+    				<xf:input id="iptKeyword" style="margin-right: 1rem;" ref="" ev:onkeyup="scwin.iptKeyword_onkeyup"></xf:input>
+    			</xf:group>
+    			<xf:trigger id="btnSearch" style="width: auto;    padding-left: 32px;    padding-right: 16px;    color: #fff;    line-height: 26px;    text-indent: 0;    background: #56606b url(../..//cm/images/base/ico_search_white.png) no-repeat left 16px center;    border: 0;    border-radius: 100px;"
+    				type="button" ev:onclick="scwin.btnSearch_onclick">
+    				<xf:label><![CDATA[search]]></xf:label>
+    			</xf:trigger>
+    		</xf:group>
+    		<xf:group id="" style="width: 100%;display: flex">
+    			<xf:group id="" style="width: 50%;flex-shrink:0;padding-top: 1rem;margin-right: 1.5rem;">
+    				<xf:group id="" style="width: 100%;padin">
+    					<xf:group id=""
+    						style="width: 100%;display: flex;justify-content: space-between;align-items: center;margin-bottom: 1rem;">
+    						<w2:textbox id="" label="Store House" style="font-size: 1rem;font-weight: bold;"></w2:textbox>
+    						<xf:group id="" style="height: fit-content;display: flex;gap:1rem">
+    							<xf:trigger id="btnAddStoreHouse" style="width: 80px;height: 23px;border-radius: 0.2rem;padding-left: 1rem;background: #fff url(../..//cm/images/base/btn_add.png) left 8px center no-repeat;" type="button" ev:onclick="scwin.btnAddStoreHouse_onclick">
+    								<xf:label><![CDATA[Add]]></xf:label>
+    							</xf:trigger>
+    							<xf:trigger id="btnDeleteStoreHouse" style="width: 80px;height: 23px;border-radius: 0.2rem;padding-left: 1rem;background: #fff url(../..//cm/images/base/btn_del.png) left 8px center no-repeat;" type="button" ev:onclick="scwin.btnDeleteStoreHouse_onclick">
+    								<xf:label><![CDATA[Delete]]></xf:label>
+    							</xf:trigger>
+    							<xf:trigger id="btnSaveStoreHouse"
+    								style="width: 80px;height: 23px;background-color: #348fe2;color: #ffff;border: none;border-radius: 0.2rem;" type="button" ev:onclick="scwin.btnSaveStoreHouse_onclick">
+    								<xf:label><![CDATA[Save]]></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    					</xf:group>
+    				</xf:group>
+    				<xf:group class="group_store_house" id="" style="width: 100%">
+    					<w2:gridView autoFit="allColumn" checkAllType="false" class="gv_store_house" dataList="data:dlt_storeHouse"
+    						defaultCellHeight="20" id="gv_storeHouse" style="height: 300px;" rowStatusVisible="true" rowNumVisible="true" rowNumHeaderValue="No" rowStatusHeaderValue="Status" rowStatusWidth="60" ev:oncellclick="scwin.gv_storeHouse_oncellclick" ev:onviewchange="scwin.gv_storeHouse_onviewchange">
+    						<w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+    						<w2:header id="header1" style="">
+    							<w2:row id="row1" style="">
+    								<w2:column displayMode="label" id="column6" inputType="checkbox" style="" value="" width="31"></w2:column>
+    								<w2:column displayMode="label" id="column5" inputType="text" style="" value="Store Code" width="131"></w2:column>
+    								<w2:column displayMode="label" id="column4" inputType="text" style="" value="Store Name" width="118"></w2:column>
+    								<w2:column displayMode="label" id="column3" inputType="text" style="" value="Product Code"
+    									width="121">
+    								</w2:column>
+    								<w2:column displayMode="label" id="column2" inputType="text" style="" value="Product Name"
+    									width="154">
+    								</w2:column>
+    								<w2:column displayMode="label" id="" inputType="text" style="" value="Store Count" width="202"></w2:column>
+    							</w2:row>
+    						</w2:header>
+    						<w2:gBody id="gBody1" style="">
+    							<w2:row id="row2" style="">
+    								<w2:column displayMode="label" id="CHK" inputType="checkbox" style="" value="" width="31" checkcomboboxUseEdit="true" noDisabledOnReadOnly="true" readOnly="false"></w2:column>
+    								<w2:column displayMode="label" id="STORE_CD" inputType="select" style="" value="" width="131"
+    									allOption="" chooseOption="" ref="" readOnly="true">
+    									<w2:choices>
+    										<w2:itemset nodeset="data:dlt_stores">
+    											<w2:label ref="STORE_CD"></w2:label>
+    											<w2:value ref="STORE_CD"></w2:value>
+    										</w2:itemset>
+    									</w2:choices>
+    								</w2:column>
+    								<w2:column displayMode="label" id="STORE_NM" inputType="text" style="" value="" width="118" readOnly="true"></w2:column>
+    								<w2:column displayMode="label" id="PROD_CD" inputType="select" style="" value="" width="121"
+    									allOption="" chooseOption="" ref="" readOnly="true">
+    									<w2:choices>
+    										<w2:itemset nodeset="data:dlt_product_basic">
+    											<w2:label ref="PROD_CD"></w2:label>
+    											<w2:value ref="PROD_CD"></w2:value>
+    										</w2:itemset>
+    									</w2:choices>
+    								</w2:column>
+    								<w2:column displayMode="label" id="PROD_NM" inputType="text" style="" value="" width="154" readOnly="true"></w2:column>
+    								<w2:column displayMode="label" id="STORE_COUNT" inputType="text" style="" value="" width="202" dataType="number"></w2:column>
+    							</w2:row>
+    						</w2:gBody>
+    					</w2:gridView>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group id="" style="flex:1;padding-top: 1rem;">
+    				<xf:group id="" style="width: 100%;padin">
+    					<xf:group id=""
+    						style="width: 100%;display: flex;justify-content: space-between;align-items: center;margin-bottom: 1rem;">
+    						<w2:textbox id="" label="Product" style="font-size: 1rem;font-weight: bold;"></w2:textbox>
+    						<xf:group id="" style="height: fit-content;display: flex;gap:1rem">
+    							<xf:trigger id="btnAddProduct" style="width: 80px;height: 23px;border-radius: 0.2rem;padding-left: 1rem;background: #fff url(../..//cm/images/base/btn_add.png) left 8px center no-repeat;" type="button" ev:onclick="scwin.btnAddProduct_onclick">
+    								<xf:label><![CDATA[Add]]></xf:label>
+    							</xf:trigger>
+    							<xf:trigger id="btnDeleteProduct" style="width: 80px;height: 23px;border-radius: 0.2rem;padding-left: 1rem;background: #fff url(../..//cm/images/base/btn_del.png) left 8px center no-repeat;" type="button" ev:onclick="scwin.btnDeleteProduct_onclick">
+    								<xf:label><![CDATA[Delete]]></xf:label>
+    							</xf:trigger>
+    							<xf:trigger id="btnSaveProduct"
+    								style="width: 80px;height: 23px;border-radius: 0.2rem;background-color: #348fe2;color: #ffff;border: none;" type="button" ev:onclick="scwin.btnSaveProduct_onclick">
+    								<xf:label><![CDATA[Save]]></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    					</xf:group>
+    				</xf:group>
+    				<xf:group class="group_product_manager" id="" style="width: 100%">
+    					<w2:gridView autoFit="allColumn" checkAllType="false" class="gv_product_manager" dataList="data:dlt_product"
+    						defaultCellHeight="20" id="gvProduct" style="height:300px;" rowNumVisible="true" rowStatusVisible="true" rowNumHeaderValue="No" rowStatusHeaderValue="Status" rowStatusWidth="60">
+    						<w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+    						<w2:header id="header1" style="width: 100%;">
+    							<w2:row id="row1" style="">
+    								<w2:column displayMode="label" id="column13" inputType="checkbox" style="" value="" width="55"></w2:column>
+    								<w2:column displayMode="label" id="column4" inputType="text" style="" value="Product Code"
+    									width="140">
+    								</w2:column>
+    								<w2:column displayMode="label" id="column3" inputType="text" style="" value="Product Name"
+    									width="231">
+    								</w2:column>
+    								<w2:column displayMode="label" id="column2" inputType="text" style="" value="Product Price"
+    									width="262">
+    								</w2:column>
+    							</w2:row>
+    						</w2:header>
+    						<w2:gBody id="gBody1" style="">
+    							<w2:row id="row2" style="">
+    								<w2:column displayMode="label" id="CHK" inputType="checkbox" style="" value="" width="55"></w2:column>
+    								<w2:column displayMode="label" id="PROD_CD" inputType="text" style="" value="" width="140"></w2:column>
+    								<w2:column displayMode="label" id="PROD_NM" inputType="text" style="" value="" width="231"></w2:column>
+    								<w2:column displayMode="label" id="PROD_PRICE" inputType="text" style="" value="" width="262" dataType="number"></w2:column>
+    							</w2:row>
+    						</w2:gBody>
+    					</w2:gridView>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    </body>
+</html>

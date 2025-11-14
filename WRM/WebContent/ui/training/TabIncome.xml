@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head>
+        <w2:type>COMPONENT</w2:type>
+        <w2:buildDate/>
+        <w2:MSA/>
+        <xf:model>
+        	<w2:dataCollection baseNode="map">
+        		<w2:dataMap baseNode="map" id="dma_searchIncome">
+        			<w2:keyInfo>
+        				<w2:key id="storeCd" name="name1" dataType="text"></w2:key>
+        				<w2:key id="startDate" name="name2" dataType="text"></w2:key>
+        				<w2:key id="endDate" name="name3" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_incomeList" saveRemovedData="true" rowNumData="dlt_number_row">
+        			<w2:columnInfo>
+        				<w2:column id="NO" name="name15" dataType="text"></w2:column><w2:column id="STORE_CD" name="name1" dataType="text"></w2:column>
+        				<w2:column id="STORE_NM" name="name2" dataType="text"></w2:column>
+        				<w2:column id="PROD_NM01" name="name3" dataType="text"></w2:column>
+        				<w2:column id="ORDER_COUNT01" name="name4" dataType="number"></w2:column>
+        				<w2:column id="ORDER_PRICE01" name="name5" dataType="bigDecimal"></w2:column>
+        				<w2:column id="ORDER_DATE01" name="name6" dataType="text"></w2:column>
+        				<w2:column id="PROD_NM02" name="name7" dataType="text"></w2:column>
+        				<w2:column id="ORDER_COUNT02" name="name8" dataType="number"></w2:column>
+        				<w2:column id="ORDER_PRICE02" name="name9" dataType="bigDecimal"></w2:column>
+        				<w2:column id="ORDER_DATE02" name="name10" dataType="text"></w2:column>
+        				<w2:column id="PROD_NM03" name="name11" dataType="text"></w2:column>
+        				<w2:column id="ORDER_COUNT03" name="name12" dataType="number"></w2:column>
+        				<w2:column id="ORDER_PRICE03" name="name13" dataType="bigDecimal"></w2:column>
+        				<w2:column id="ORDER_DATE03" name="name14" dataType="text"></w2:column>
+        				
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataList baseNode="list" id="dlt_stores" repeatNode="map" saveRemovedData="true" style="">
+        			<w2:columnInfo>
+        				<w2:column dataType="text" id="STORE_CD" name="name1"></w2:column>
+        				<w2:column dataType="text" id="STORE_NM" name="name2"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        	</w2:dataCollection>
+        	<w2:workflowCollection />
+        	<xf:submission id="sbm_getIncome" ref="data:json,dma_searchIncome" target="data:json,dlt_incomeList"
+        		action="/training/income-list" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+        		customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submiterror="" abortTrigger="" ev:submitdone="scwin.sbm_getIncome_submitdone">
+        	</xf:submission>
+        	<xf:submission id="sbm_getStores" ref="" target="data:json,dlt_stores" action="/training/stores" method="get"
+        		mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="synchronous"
+        		processMsg="" ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        </xf:model>
+        <w2:layoutInfo/>
+        <w2:publicInfo method=""/>
+        <script lazy="false" type="text/javascript"><![CDATA[scwin.onpageload = function() {
+    dma_searchIncome.set("storeCd", "");
+    dma_searchIncome.set("startDate", "20240225");
+    dma_searchIncome.set("endDate", "20240328");
+ 
+    if (!scwin.validateDateRange(dma_searchIncome.get("startDate"), dma_searchIncome.get("endDate"))) {
+        alert("Invalid period. The date range must be within 3 months.");
+        return;
+    }
+ 
+    com.sbm.execute(sbm_getStores);
+    com.sbm.execute(sbm_getIncome);
+};
+
+function getYearMonthKeys(startDate, endDate) {
+    let startYear = parseInt(startDate.substring(0, 4), 10);
+    let startMonth = parseInt(startDate.substring(4, 6), 10);
+    let endYear = parseInt(endDate.substring(0, 4), 10);
+    let endMonth = parseInt(endDate.substring(4, 6), 10);
+
+    let keys = [];
+    let year = startYear, month = startMonth;
+    while (year < endYear || (year === endYear && month <= endMonth)) {
+        let key = year + '-' + (month < 10 ? '0' : '') + month;
+        keys.push(key);
+        month++;
+        if (month > 12) {
+            month = 1;
+            year++;
+        }
+    }
+    return keys;
+}
+
+scwin.validateDateRange = function(startDate, endDate) {
+    var start = new Date(startDate.substring(0, 4), startDate.substring(4, 6) - 1, startDate.substring(6, 8));
+    var end = new Date(endDate.substring(0, 4), endDate.substring(4, 6) - 1, endDate.substring(6, 8));
+    var diffMonth = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+    return diffMonth <= 2;
+};
+ 
+scwin.btnSearch_onclick = function() {
+    var storeValue = slt_store.getValue();
+    dma_searchIncome.set("storeCd", storeValue === "all" ? "" : storeValue);
+    
+    if (!scwin.validateDateRange(dma_searchIncome.get("startDate"), dma_searchIncome.get("endDate"))) {
+        alert("Please select a date range within 3 months.");
+        return;
+    }
+ 
+    com.sbm.execute(sbm_getIncome);
+};
+ 
+scwin.sbm_getIncome_submitdone = function(e) {
+    var data = (e.responseJSON && e.responseJSON.dlt_incomeList) ? e.responseJSON.dlt_incomeList : [];
+    if (data.length === 0) return;
+
+    iptTotalRow.setValue(data.length)
+
+    var grouped = {};
+    data.forEach(item => {
+        if (!grouped[item.STORE_CD]) {
+            grouped[item.STORE_CD] = { STORE_CD: item.STORE_CD, STORE_NM: item.STORE_NM, ORDERS: [] };
+        }
+        grouped[item.STORE_CD].ORDERS.push(item);
+    });
+
+    let startDate = dma_searchIncome.get("startDate");
+    let endDate = dma_searchIncome.get("endDate");
+
+    let startYear = parseInt(startDate.substring(0, 4), 10);
+    let startMonth = parseInt(startDate.substring(4, 6), 10);
+    let endYear = parseInt(endDate.substring(0, 4), 10);
+    let endMonth = parseInt(endDate.substring(4, 6), 10);
+
+    let monthLabels = [];
+    let monthIndexes = [];
+    let year = startYear, month = startMonth, i = 1;
+    while (year < endYear || (year === endYear && month <= endMonth)) {
+        let label = year + '-' + (month < 10 ? '0' : '') + month; 
+        let idx = (i < 10 ? '0' : '') + i; 
+        monthLabels.push(label);
+        monthIndexes.push(idx);
+        month++;
+        if (month > 12) {
+            month = 1;
+            year++;
+        }
+        i++;
+    }
+
+    var mergedList = [];
+    var no = 1;
+    for (var storeCd in grouped) {
+        grouped[storeCd].ORDERS.forEach(order => {
+            var row = {
+                NO: no++,
+                STORE_CD: order.STORE_CD,
+                STORE_NM: order.STORE_NM
+            };
+            monthIndexes.forEach(idx => {
+                ["PROD_NM", "ORDER_COUNT", "ORDER_PRICE", "ORDER_DATE"].forEach(field => {
+                    row[field + idx] = order[field + idx] || "";
+                });
+            });
+            mergedList.push(row);
+        });
+    }
+    monthLabels.reverse()
+    scwin.createGridView(mergedList, monthIndexes, monthLabels);
+};
+ 
+scwin.createGridView = function(incomeList, monthIndexes, monthLabels) {
+    console.log(incomeList)
+    var str = [];
+    str.push('<w2:gridView xmlns:w2="http://www.inswave.com/websquare" xmlns:ev="http://www.w3.org/2001/xml-events"');
+    str.push(' checkAllType="false" defaultCellHeight="22" id="grd_income" style="width:100%; height:400px;" autoFit="allColumn"');
+    str.push(' dataList="data:dlt_incomeList">');
+
+    // Header
+    str.push(' <w2:header id="header1">');
+    str.push('  <w2:row id="row_header1">');
+    str.push('   <w2:column id="colNo" value="No" displayMode="label" rowSpan="2" width="40"/>');
+    str.push('   <w2:column id="STORE_CD" value="Store code" displayMode="label" rowSpan="2" width="80"/>');
+    str.push('   <w2:column id="STORE_NM" value="Store name" displayMode="label" rowSpan="2" width="120"/>');
+    monthLabels.forEach(label => {
+        str.push(`   <w2:column id="month${label}" value="${label}" displayMode="label" colSpan="4"/>`);
+    });
+    str.push('  </w2:row>');
+
+    str.push('  <w2:row id="row_header2">');
+    monthIndexes.forEach(idx => {
+        str.push(`   <w2:column id="PROD_NM${idx}" value="Product name" displayMode="label" width="120"/>`);
+        str.push(`   <w2:column id="ORDER_COUNT${idx}" value="Count" displayMode="label" width="60"/>`);
+        str.push(`   <w2:column id="ORDER_PRICE${idx}" value="Total price" displayMode="label" width="80"/>`);
+        str.push(`   <w2:column id="ORDER_DATE${idx}" value="Order date" displayMode="label" width="100"/>`);
+    });
+    str.push('  </w2:row>');
+    str.push(' </w2:header>');
+
+    // Body 
+    str.push(' <w2:gBody id="body1">');
+    str.push('  <w2:row id="row_body1">');
+    str.push('   <w2:column id="NO" value="" displayMode="label" width="40"/>');
+    str.push('   <w2:column id="STORE_CD" value="" displayMode="label" colMerge="true"/>');
+    str.push('   <w2:column id="STORE_NM" value="" displayMode="label" colMerge="true"/>');
+    monthIndexes.forEach(idx => {
+        str.push(`   <w2:column id="PROD_NM${idx}" value="" displayMode="label" width="120"/>`);
+        str.push(`   <w2:column id="ORDER_COUNT${idx}" value="" displayMode="label" width="60" dataType="number"/>`);
+        str.push(`   <w2:column id="ORDER_PRICE${idx}" value="" displayMode="label" width="80"  dataType="float" displayFormat="#,###"/>`);
+        str.push(`   <w2:column id="ORDER_DATE${idx}" value="" displayMode="label" width="100" displayFormat="####-##-##"/>`);
+    });
+    str.push('  </w2:row>');
+    str.push(' </w2:gBody>');
+
+    // Footer
+    str.push(' <w2:footer id="footer1" style="font-weight:bold; background-color:#f0f0f0;">');
+    str.push('  <w2:row id="footerRow">');
+    str.push('   <w2:column id="f_NO" value="Total" displayMode="label" width="40"/>');
+    str.push('   <w2:column id="f_STORE_CD" value="" displayMode="label" width="80"/>');
+    str.push('   <w2:column id="f_STORE_NM" value="" displayMode="label" width="120"/>');
+    monthIndexes.forEach(idx => {
+        str.push(`   <w2:column id="f_PROD_NM${idx}" value="" displayMode="label" width="120"/>`);
+        str.push(`   <w2:column id="f_ORDER_COUNT${idx}" inputType="expression" expression=\'SUM("ORDER_COUNT${idx}")' displayMode="label" width="60" textAlign="right"/>`);
+        str.push(`   <w2:column id="f_ORDER_PRICE${idx}" inputType="expression" expression=\'SUM("ORDER_PRICE${idx}")' displayMode="label" width="80" textAlign="right"/>`);
+        str.push(`   <w2:column id="f_ORDER_DATE${idx}" value="" displayMode="label" width="100"/>`);
+    });
+    str.push('  </w2:row>');
+    str.push(' </w2:footer>');
+    str.push('</w2:gridView>');
+
+    grd_income.setGridStyle(WebSquare.xml.parse(str.join("\n"), true));
+
+    incomeList.forEach(row => {
+        monthIndexes.forEach(idx => {
+            ["PROD_NM", "ORDER_COUNT", "ORDER_PRICE", "ORDER_DATE"].forEach(f => {
+                if (row[f + idx] == null) row[f + idx] = "";    
+            });
+        });
+    });
+
+    dlt_incomeList.setJSON(incomeList);
+};
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+    	<xf:group style="width: 100%;padding:1rem;box-sizing:border-box;" id="grv_income">
+    		<xf:group id=""
+    			style="background-color: #cccc;padding:1rem;display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;">
+    			<xf:group id="" style="position:static;display:flex;width:fit-content;height:fit-content;align-items:center;">
+    				<w2:textbox id="" label="Store" style="margin-right: 1rem"></w2:textbox>
+    				<xf:select1 allOption="true" appearance="minimal" chooseOption="" direction="auto" disabled="false"
+    					disabledClass="w2selectbox_disabled" id="slt_store" style="width: 148px;height: 21px;" submenuSize="auto" ref="">
+    					<xf:choices>
+    						<xf:itemset nodeset="data:dlt_stores">
+    							<xf:label ref="STORE_NM"></xf:label>
+    							<xf:value ref="STORE_CD"></xf:value>
+    						</xf:itemset>
+    					</xf:choices>
+    				</xf:select1>
+    			</xf:group>
+    			<xf:group id="" style="position:static;display:flex;width:fit-content;height:fit-content;align-items:center;gap:1rem;">
+    				<w2:textbox id="" label="Order date" style=""></w2:textbox>
+    				<w2:inputCalendar calendarValueType="yearMonthDate" id="" style="width: 150px;height: 23px;" ref="data:dma_searchIncome.startDate" fixedDate="2024-02-25"></w2:inputCalendar>
+    				<w2:inputCalendar calendarValueType="yearMonthDate" id="ipdEndDate" style="width: 150px;height: 23px;" ref="data:dma_searchIncome.endDate" defaultDate="2024-03-28"></w2:inputCalendar>
+    			</xf:group>
+    			<xf:trigger id="btnSearch" style="width: auto;    padding-left: 32px;    padding-right: 16px;    color: #fff;    line-height: 26px;    text-indent: 0;    background: #56606b url(../..//cm/images/base/ico_search_white.png) no-repeat left 16px center;    border: 0;    border-radius: 100px;"
+    				type="button" ev:onclick="scwin.btnSearch_onclick">
+    				<xf:label><![CDATA[search]]></xf:label>
+    			</xf:trigger>
+    		</xf:group>
+    		<xf:group id="" style="width: 100%;">
+    			<xf:group id=""
+    				style="width: 100%;display: flex;justify-content: space-between;align-items: center;padding: 1rem 0rem 0.5rem 0rem;">
+    				<w2:textbox id="" label="Income" style="font-size: 1rem;font-weight: bold;"></w2:textbox>
+    				<xf:group id="" style="display: flex;">
+    					<w2:textbox id="" label="Total:" style="margin-right: 1rem;font-size: 1rem;font-weight: bold;"></w2:textbox>
+    					<w2:textbox id="iptTotalRow" label="" style="margin-right: 1rem;font-size: 1rem;font-weight: bold;;" localeRef="" dataType="number" ref=""></w2:textbox>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group class="" id="" style="width: 100%;">
+    				<w2:gridView autoFit="allColumn" checkAllType="false" class="" dataList="data:dlt_incomeList" defaultCellHeight="20"
+    					id="grd_income" style="width: 100%;">
+    				</w2:gridView>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    </body>
+</html>

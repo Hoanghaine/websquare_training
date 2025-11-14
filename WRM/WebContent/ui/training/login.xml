@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head>
+        <w2:type>COMPONENT</w2:type>
+        <w2:buildDate/>
+        <w2:MSA/>
+        <xf:model>
+        	<w2:dataCollection baseNode="map">
+        		<w2:dataMap baseNode="map" id="dma_loginCheck" style="">
+        			<w2:keyInfo>
+        				<w2:key dataType="text" id="EMP_CD" name="사번"></w2:key>
+        				<w2:key dataType="text" id="PASSWORD" name="비밀번호"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        	</w2:dataCollection>
+        	<w2:workflowCollection />
+        	<xf:submission id="sbm_loginCheck" ref="data:json,dma_loginCheck" target="" action="/main/login" method="post" mediatype="application/json" encoding="UTF-8"
+        		instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_loginCheck_submitdone"
+        		ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        </xf:model>
+        <w2:layoutInfo/>
+        <w2:publicInfo method=""/>
+        <script lazy="false" type="text/javascript"><![CDATA[
+scwin.onpageload = function () {
+	var initUrl = location.href;
+
+	if (initUrl.indexOf("#") > -1) {
+		com.win.goHome();
+	}
+	ibx_empCd.focus();
+}
+
+scwin.ibx_empCd_onkeyup = function (e) {
+	if (e.keyCode == 13) {
+		sct_password.focus();
+	}
+};
+
+scwin.sct_password_onkeyup = function (e) {
+	if (e.keyCode == 13) {
+		scwin.btn_login_onclick();
+	}
+};
+
+scwin.btn_login_onclick = function () {
+	if (com.data.validateGroup(grp_loginInfo)) {
+		com.sbm.execute(sbm_loginCheck);
+	}
+};
+
+scwin.sbm_loginCheck_submitdone = function(e) {
+	var resultData = e.responseJSON;
+	var result = resultData.rsMsg;
+
+	try {
+		if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+			// com.win.goHome();
+			com.win.goTrainingHome();
+		} else {
+			if (com.util.isEmpty(resultData.errorItem) === false) {
+				com.win.alert(result.message, function () {
+					if (resultData.errorItem == "ID") {
+						ibx_empCd.focus();
+					} else if (resultData.errorItem == "PASSWORD") {
+						dma_loginCheck.set("PASSWORD", "");
+						sct_password.focus();
+					}
+				});
+			}
+		}
+	} catch (ex) {
+		com.win.alert("서버 통신 도중 오류가 발생하였습니다. 잠시후 다시 시도해주시기 바랍니다.");
+	}
+};
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+    	<xf:group style="position:static;top:121px;left:162px;width:100%;height:100vh;background-color: rgb(239 233 233);display: flex;" id="">
+    		<xf:image src="https://tse3.mm.bing.net/th/id/OIP.76Mrh8SG47kg6e39TlbpzgHaJ4?cb=12&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" style="position:static;top:94px;left:229px;flex:1;height:100%;" id="" class="login-image"></xf:image>
+    		<xf:group
+    			style="position:static;top:245px;left:677px;width:50%;height:100vh;display: flex;justify-content:center;align-items:center;" id="">
+    			<xf:group id="grp_loginInfo" style="position:static;padding:3rem;background-color:#ffff;display: flex;flex-direction:column;justify-content:center;align-items:center;border-radius:1rem;@media only screen and (max-width: 600px) {}@media only screen and (min-width: 600px) {}@media only screen and (min-width: 768px) {}">
+    				<xf:group style="position:static;top:205px;left:776px;width:fit-content;height:96px;" id="">
+    					<w2:textbox id="" label="USERNAME" style="position:static; top:571px; left:582px; width:150px; height:23px; font-size: 1rem; font-weight: bold;"></w2:textbox>
+    					<xf:input id="ibx_empCd" style="position:static;top:365px;left:716px;width:336px;height:40px;border-radius:0.5rem;" ev:onkeyup="scwin.ibx_empCd_onkeyup" ref="data:dma_loginCheck.EMP_CD"></xf:input>
+    				</xf:group>
+    				<xf:group id="" style="position:static;top:205px;left:776px;width:fit-content;height:96px;">
+    					<w2:textbox id="" label="PASSWORD" style="position:static; top:571px; left:582px; width:150px; height:23px;font-size: 1rem;font-weight: bold;"></w2:textbox>
+    					<xf:input id="sct_password" style="position:static;top:365px;left:716px;width:336px;height:40px;border-radius:0.5rem;" dataType="text" type="password" ev:onkeyup="scwin.sct_password_onkeyup" ref="data:dma_loginCheck.PASSWORD"></xf:input>
+    				</xf:group>
+    				<xf:trigger type="button" id="btn_login" style="width: 80px;height: 23px;background-color: rgb(99 192 218);width:336px;height:40px;font-size: 1rem;font-weight: bold;border-radius:1rem;l" ev:onclick="scwin.btn_login_onclick">
+    					<xf:label><![CDATA[LOGIN]]></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    </body>
+</html>

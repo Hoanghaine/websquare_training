@@ -1,0 +1,756 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_vertical_guides="" meta_horizontal_guides="">
+        <w2:type>COMPONENT</w2:type>
+        <w2:buildDate/>
+        <w2:MSA/>
+        <xf:model>
+        	<w2:dataCollection baseNode="map">
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_orders" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="NO" name="name1" dataType="text"></w2:column>
+        				<w2:column id="STORE_CD" name="name2" dataType="text"></w2:column>
+        				<w2:column id="STORE_NAME" name="name3" dataType="text"></w2:column>
+        				<w2:column id="PRODUCT_NAME" name="name4" dataType="text"></w2:column>
+        				<w2:column id="ORDER_CODE" name="name5" dataType="text"></w2:column>
+        				<w2:column id="ORDER_DATE" name="name6" dataType="text"></w2:column>
+        				<w2:column id="PRICE" name="name7" dataType="text"></w2:column>
+        				<w2:column id="COUNT" name="name8" dataType="text"></w2:column>
+        				<w2:column id="TOTAL_PRICE" name="name9" dataType="text"></w2:column>
+        				<w2:column id="PRODUCT_CD" name="name10" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataMap baseNode="map" id="dma_orderSearch">
+        			<w2:keyInfo>
+        				<w2:key id="STORE_CD" name="name1" dataType="text"></w2:key>
+        				<w2:key id="PROD_CD" name="name2" dataType="text"></w2:key>
+        				<w2:key id="ORDER_DATE" name="name3" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_products" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="NO" name="No" dataType="text"></w2:column>
+        				<w2:column id="PROD_CD" name="Product Code" dataType="text"></w2:column>
+        				<w2:column id="PROD_NM" name="Product Name" dataType="text"></w2:column>
+        				<w2:column id="PROD_PRICE" name="Product Price" dataType="text"></w2:column>
+ 
+ 
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataMap baseNode="map" id="dma_productSearch">
+        			<w2:keyInfo>
+        				<w2:key id="PROD_CD" name="name1" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_newOrder">
+        			<w2:keyInfo>
+        				<w2:key id="PROD_CD" name="상품ID" dataType="text"></w2:key>
+        				<w2:key id="STORE_CD" name="스토어ID" dataType="text"></w2:key>
+ 
+ 
+        				<w2:key id="ORDER_COUNT" name="주문 수량" dataType="text"></w2:key>
+        				<w2:key id="ORDER_PRICE" name="주문 금액" dataType="text"></w2:key>
+        				<w2:key id="ORDER_DATE" name="주문 날짜" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_storeCount">
+        			<w2:keyInfo>
+        				<w2:key id="STORE_COUNT" name="name1" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_getStoreCount">
+        			<w2:keyInfo>
+        				<w2:key id="STORE_CD" name="name1" dataType="text"></w2:key>
+        				<w2:key id="PROD_CD" name="name2" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataMap baseNode="map" id="dma_updateOrderCount">
+        			<w2:keyInfo>
+        				<w2:key id="ORDER_CODE" name="name1" dataType="text"></w2:key>
+        				<w2:key id="NEW_COUNT" name="name2" dataType="text"></w2:key>
+        				<w2:key id="STORE_CD" name="name4" dataType="text"></w2:key>
+        				<w2:key id="PROD_CD" name="name5" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_stores" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="STORE_CD" name="name1" dataType="text"></w2:column>
+        				<w2:column id="STORE_NM" name="name2" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        	</w2:dataCollection>
+        	<w2:workflowCollection />
+        	<xf:submission id="sbm_orderSearch" ref="data:json,dma_orderSearch" target="data:json,dlt_orders"
+        		action="/training/orders/search" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+        		errorHandler="" customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="" ev:submiterror=""
+        		abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_getProducts" ref="data:json,dma_productSearch" target="data:json,dlt_products"
+        		action="/training/products" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+        		customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getProducts_submitdone" ev:submiterror=""
+        		abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_addOrder" ref="data:json,dma_newOrder" target="" action="/training/orders" method="post"
+        		mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+        		processMsg="" ev:submit="" ev:submitdone="scwin.sbm_addOrder_submitdone" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_getStoreCount" ref="data:json,dma_getStoreCount" target="data:json,dma_storeCount"
+        		action="/training/store-count" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+        		customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getStoreCount_submitdone"
+        		ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_updateOrderCount" ref="data:json,dma_updateOrderCount" target="" action="/training/order-count"
+        		method="put" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+        		mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_updateOrderCount_submitdone" ev:submiterror=""
+        		abortTrigger="">
+        	</xf:submission>
+        	<xf:submission id="sbm_getStores" ref="" target="data:json,dlt_stores" action="/training/stores" method="get" mediatype="application/json"
+        		encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="" ev:submit=""
+        		ev:submitdone="" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        </xf:model>
+        <w2:layoutInfo/>
+        <w2:publicInfo method=""/>
+        <script lazy="false" type="text/javascript"><![CDATA[let popupCaller = "";
+let selectedProductRow = 0;
+let g_storeCount = 0;
+let mode = "VIEW";  
+ 
+scwin.onpageload = function() {
+    dma_orderSearch.set("PROD_CD", "");
+    dma_orderSearch.set("ORDER_DATE", "");
+    dma_orderSearch.set("STORE_CD", "");
+    com.sbm.execute(sbm_getStores);
+    com.sbm.execute(sbm_orderSearch)
+    disableAddOrderForm()
+};
+ 
+const bidingDataSelectPopupWhenSearch = function(){
+    dma_productSearch.set("PROD_CD", iptProdId.getValue())
+    com.sbm.execute(sbm_getProducts)
+}
+ 
+const bidingDataSelectPopupWhenAddOrder = function(){
+    dma_productSearch.set("PROD_CD", iptProdIdNewOrder.getValue())
+    com.sbm.execute(sbm_getProducts)
+}
+ 
+const openSearchProductPopup = () =>{
+    popup_select.setStyle("display", "block")
+    btnProductSearch.setDisabled(true)
+}
+ 
+const closeSearchProductPopup = () =>{
+    popup_select.setStyle("display", "none")
+}
+ 
+const checkStoreCount = () =>{
+    let qty = Number(iptProductQuantity.getValue());
+    if (qty > g_storeCount) {
+        com.win.alert("The store does not have enough goods to supply. Available: " + g_storeCount);
+        iptProductQuantity.setValue("");
+        iptProductQuantity.focus();
+    }else{
+        calculateTotalPrice()
+    }
+}
+ 
+scwin.btn_trigger1_onclick = function(e) {
+    if (popup_select.getStyle("display") === "none" || popup_select.getStyle("display") === "") {
+        popupCaller = "SEARCH";
+        openSearchProductPopup()
+        bidingDataSelectPopupWhenSearch()
+    } else {
+        closeSearchProductPopup()
+    }
+};
+ 
+scwin.btn_close_popup_onclick = function(e) {
+    closeSearchProductPopup()
+};
+ 
+scwin.btn_trigger11_onclick = function(e) {
+    closeSearchProductPopup()
+};
+ 
+scwin.btn_searchOrder_onclick = function(e) {
+    if(slt_storeSearch.getValue() === "all") {
+        dma_orderSearch.set("STORE_CD", "");
+    }else{
+        dma_orderSearch.set("STORE_CD", slt_storeSearch.getValue());
+    }
+ 
+    dma_orderSearch.set("PROD_CD",  iptProdId.getValue());
+    dma_orderSearch.set("ORDER_DATE", icpStoreSearch.getValue() );
+    com.sbm.execute(sbm_orderSearch)
+};
+ 
+scwin.btnProductSearch_onclick = function(e) {
+    if( iptProdIdSearch.getValue() === ""){
+         com.win.alert('Product ID를 입력해 주세요.')
+    }
+    dma_productSearch.set("PROD_CD", iptProdIdSearch.getValue())
+    com.sbm.execute(sbm_getProducts)
+};
+ 
+const enableCountInput = () =>{
+    if(mode === "EDIT") return
+    if(slt_StoreAddOrder.getValue() !== "" && iptProdIdNewOrder.getValue() !== ""){
+        iptProductQuantity.setDisabled(false);
+    }
+}
+ 
+const calculateTotalPrice = () =>{
+    if( iptProductPriceNewOrder.getValue() !== '' && iptProductQuantity.getValue() !== ''){
+        txtTotalPrice.setValue( iptProductPriceNewOrder.getValue() *  iptProductQuantity.getValue())
+    }
+}
+ 
+const disableAddOrderForm = () =>{
+    slt_StoreAddOrder.setDisabled(true)
+    iptProdIdNewOrder.setDisabled(true)
+    btnSelectProductForNewOrder.setDisabled(true)
+    idpAddOrder.setDisabled(true)
+    iptProductQuantity.setDisabled(true)
+    btnSave.setDisabled(true)
+}
+ 
+const enableAddOrderForm = () =>{
+    const today = new Date().toISOString().slice(0, 10);
+    slt_StoreAddOrder.setDisabled(false)
+    iptProdIdNewOrder.setDisabled(false)
+    btnSelectProductForNewOrder.setDisabled(false)
+    idpAddOrder.setDisabled(false)
+    idpAddOrder.setValue(today)
+    btnSave.setDisabled(false)
+}
+const enableEditOrderForm = () =>{
+    slt_StoreAddOrder.setDisabled(true)
+    iptProdIdNewOrder.setDisabled(true)
+    btnSelectProductForNewOrder.setDisabled(true)
+    idpAddOrder.setDisabled(true)
+    iptProductQuantity.setDisabled(false)
+    btnAddOrder.setDisabled(true)
+    btnSave.setDisabled(false)
+}
+const disableEditOrderForm = () =>{
+    slt_StoreAddOrder.setDisabled(true)
+    iptProdIdNewOrder.setDisabled(true)
+    btnSelectProductForNewOrder.setDisabled(true)
+    idpAddOrder.setDisabled(true)
+    iptProductQuantity.setDisabled(true)
+    btnSave.setDisabled(true)
+}
+const clearForm = () =>{
+    const today = new Date().toISOString().slice(0, 10);
+    iptProdIdNewOrder.setValue("");
+    idpAddOrder.setValue(today);
+    iptProductQuantity.setValue("");
+    txtTotalPrice.setValue("");
+}
+ 
+scwin.btnSelectProduct_onclick = function(e) {
+    // if (selectedProductRow < 0) {
+    //     com.win.alert("상품을 선택해주세요.");
+    //     return;
+    // }
+    
+ 
+    const selectedProdCd = dlt_products.getCellData(selectedProductRow, "PROD_CD");
+    const selectedProdNm = dlt_products.getCellData(selectedProductRow, "PROD_NM");
+    const selectedProdPrice = dlt_products.getCellData(selectedProductRow, "PROD_PRICE");
+ 
+    if (popupCaller === "SEARCH") {
+        iptProdId.setValue(selectedProdCd);
+        iptProductNameSearch.setValue(selectedProdNm);
+    }
+    else if (popupCaller === "NEW_ORDER") {
+        iptProdIdNewOrder.setValue(selectedProdCd);
+        iptProductPriceNewOrder.setValue(selectedProdPrice);
+        calculateTotalPrice();
+    }
+ 
+    closeSearchProductPopup();
+    popupCaller = "";
+};
+ 
+ 
+scwin.sbm_getProducts_submitdone = function(e) {
+  const dlt = dlt_products;
+    const rowCount = dlt.getRowCount();
+ 
+    if (rowCount === 1) {
+        const prodCd = dlt.getCellData(0, "PROD_CD");
+        const prodNm = dlt.getCellData(0, "PROD_NM");
+
+        iptProdIdSearch.setValue(prodCd)
+        iptProductNameSearch.setValue(prodNm)
+        iptProductNmSearch.setValue(prodNm)
+    } else if (rowCount > 1) {
+        openSearchProductPopup();
+    } else {
+         com.win.alert('이 ID에 해당하는 상품이 없습니다.')
+    }
+
+};
+ 
+scwin.checkProdIdLength = function(e) {
+    const value = iptProdIdSearch.getValue();
+ 
+    if (value.length === 5) {
+        btnProductSearch.setDisabled(false);    
+        btnProductSearch.focus();           
+ 
+    } else {
+        btnProductSearch.setDisabled(true);
+    }
+};
+ 
+//
+scwin.iptProdIdSearch_onchange = function(info) {
+    // iptProductNmSearch.setValue("")
+};
+ 
+scwin.btnSelectProductForNewOrder_onclick = function(e) {
+    popupCaller = "NEW_ORDER";
+    openSearchProductPopup();
+    bidingDataSelectPopupWhenAddOrder()
+};
+ 
+scwin.iptProductQuantity_onchange = function(info) {
+      if (mode !== "NEW") return;
+    dma_getStoreCount.set("STORE_CD", slt_StoreAddOrder.getValue());
+    dma_getStoreCount.set("PROD_CD", iptProdIdNewOrder.getValue());
+    com.sbm.execute(sbm_getStoreCount)
+};
+ 
+scwin.btnAddOrder_onclick = function(e) {
+    gvOrders.removeFocusedCell()
+    clearForm()
+    mode = "NEW";
+    enableAddOrderForm()
+};
+ 
+scwin.btnSave_onclick = function(e) {
+    if(mode === "NEW"){
+        if(com.data.validateGroup(grpNewOrder)){
+            dma_newOrder.set("PROD_CD",iptProdIdNewOrder.getValue())
+            dma_newOrder.set("STORE_CD",slt_StoreAddOrder.getValue())
+            dma_newOrder.set("ORDER_COUNT",iptProductQuantity.getValue())
+            dma_newOrder.set("ORDER_PRICE",iptProductPriceNewOrder.getValue())
+            dma_newOrder.set("ORDER_DATE",idpAddOrder.getValue())
+            com.sbm.execute(sbm_addOrder)
+        }
+    }
+    if(mode === "EDIT"){
+        let rowIndex =gvOrders.getFocusedRowIndex();
+        const selectedProdCd = dlt_orders.getCellData(rowIndex, "ORDER_CODE");
+        dma_updateOrderCount.set("ORDER_CODE", selectedProdCd)
+        dma_updateOrderCount.set("NEW_COUNT", iptProductQuantity.getValue())
+        dma_updateOrderCount.set("STORE_CD", dlt_orders.getCellData(rowIndex, "STORE_CD"));      
+        dma_updateOrderCount.set("PROD_CD", dlt_orders.getCellData(rowIndex, "PRODUCT_CD"));   
+        com.sbm.execute(sbm_updateOrderCount)
+    }
+    return
+};
+ 
+scwin.sbm_addOrder_submitdone = function(e) {
+    let resultData = e.responseJSON;
+    let result = resultData.rsMsg;
+ 
+    try {
+        if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+ 
+            com.win.alert(result.statusMsg, function () {
+                com.sbm.execute(sbm_orderSearch);
+                clearForm()
+                mode = "VIEW";
+                disableAddOrderForm();
+            });
+ 
+        } else {
+            com.win.alert(result.statusMsg || "Order 등록에 실패했습니다.");
+        }
+    } catch (ex) {
+        com.win.alert("서버 통신 도중 오류가 발생하였습니다. 잠시후 다시 시도해주시기 바랍니다.");
+    }
+};
+ 
+scwin.gvSelectProduct_oncellclick = function(row,col,colId) {
+    selectedProductRow = row;
+};
+ 
+scwin.sbm_getStoreCount_submitdone = function(e) {
+    if (mode !== "NEW") return;
+    let resultData = e.responseJSON;
+ 
+    try {
+        if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+            let storeData = resultData.dma_storeCount;
+            g_storeCount = storeData && storeData.STORE_COUNT ? Number(storeData.STORE_COUNT) : 0;
+            checkStoreCount();
+        } else {
+            com.win.alert("Failed to load store stock.");
+        }
+    } catch (ex) {
+        com.win.alert("An unexpected error occurred while checking stock.");
+    }
+ 
+    checkStoreCount();
+};
+ 
+scwin.slt_StoreAddOrder_onchange = function(info) {
+    enableCountInput();
+};
+ 
+scwin.iptProdIdNewOrder_onchange = function(info) {
+    enableCountInput()
+};
+ 
+scwin.gvOrders_oncellclick = function(row,col,colId) {
+    mode = "EDIT";
+    let rowIndex =gvOrders.getFocusedRowIndex();
+    slt_StoreAddOrder.setValue(dlt_orders.getCellData(rowIndex, "STORE_CD"))
+    enableEditOrderForm();
+};
+ 
+scwin.sbm_updateOrderCount_submitdone = function(e) {
+    let resultData = e.responseJSON;
+    let result = resultData.rsMsg;
+ 
+    try {
+        if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+ 
+            com.win.alert(result.statusMsg, function () {
+                com.sbm.execute(sbm_orderSearch);
+                clearForm()
+                mode = "VIEW";
+                disableAddOrderForm();
+            });
+            clearForm();
+            btnAddOrder.setDisabled(false);
+        } else {
+            com.win.alert(result.statusMsg || "Order 등록에 실패했습니다.");
+        }
+    } catch (ex) {
+        com.win.alert("서버 통신 도중 오류가 발생하였습니다. 잠시후 다시 시도해주시기 바랍니다.");
+    }
+};
+
+scwin.iptProdId_oneditkeyup = function(info, e) {
+    // Nếu không phải phím Enter thì bỏ qua
+    if (e.keyCode !== 13) return;
+
+    // Lấy giá trị Product ID đang nhập
+    const prodId = iptProdId.getValue();
+    if (!prodId) {
+        iptProductNameSearch.setValue(""); // Xóa tên nếu trống
+        return;
+    }
+    dma_productSearch.set("PROD_CD", prodId);
+    com.sbm.execute(sbm_getProducts);
+
+};]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+<xf:group style="position: relative;; width:100%; height:100vh;padding: 2rem;box-sizing: border-box;" id="">
+    		<w2:textbox id="" label="Laptop shop management" style="margin-bottom: 1rem;font-size: 1.5rem;font-weight: bold;"></w2:textbox>
+    		<xf:group style="position:static; width:100%; height:200px;" id="">
+    			<w2:tabControl id="" alwaysDraw="false" style="width: 100%;">
+    				<w2:tabs disabled="false" style="width:70px;height:30px;" id="tabs1" label="Order"></w2:tabs>
+    				<w2:tabs disabled="false" style="width:70px;height:30px" id="tabs3" label="Income"></w2:tabs>
+    				<w2:tabs disabled="false" style="width:fit-content;height:30px;" id="tabs4" label="Manager"></w2:tabs>
+    				<w2:content alwaysDraw="false" style="padding: 1rem;" id="content1">
+    					<xf:group
+    						style="position:static;display:flex;justify-content:space-between;align-items:center;background-color: #cccc;padding: 1rem 2rem;flex-wrap: wrap;"
+    						id="" class="">
+    						<xf:group style="position:static;display:flex;width:fit-content;height:fit-content;align-items:center;" id="">
+    							<w2:textbox id="" label="Store" style="margin-right: 1rem"></w2:textbox>
+    							<xf:select1 id="slt_storeSearch" chooseOption="" style="width: 148px;height: 21px;" submenuSize="auto"
+    								allOption="true" disabled="false" direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" ref="">
+    								<xf:choices>
+    									<xf:itemset nodeset="data:dlt_stores">
+    										<xf:label ref="STORE_NM"></xf:label>
+    										<xf:value ref="STORE_CD"></xf:value>
+    									</xf:itemset>
+    								</xf:choices>
+    							</xf:select1>
+    						</xf:group>
+    						<xf:group id="" style="position:static;display:flex;width:fit-content;height:fit-content;align-items:center;">
+    							<w2:textbox id="" label="Product" style="margin-right: 1rem;"></w2:textbox>
+    							<xf:input id="iptProdId" style="margin-right: 1rem;" ref="" ev:oneditkeyup="scwin.iptProdId_oneditkeyup"></xf:input>
+    							<xf:trigger type="button" id="btn_trigger1" style="padding: 0;width: 26px;height: 26px;border-radius:0.3rem;text-indent: -9999px;background: url(../..//cm/images/base/btn_search.png) #fff no-repeat 50% 50%;"
+    								ev:onclick="scwin.btn_trigger1_onclick">
+    								<xf:label><![CDATA[]]></xf:label>
+    							</xf:trigger>
+    							<w2:textbox id="iptProductNameSearch" label="" style="width: 150px;height: 23px;background-color: #e9ecef;margin-left: 1rem;    border-radius: 3px;"
+    								ref="">
+    							</w2:textbox>
+    						</xf:group>
+    						<xf:group id="" style="position:static;display:flex;width:fit-content;height:fit-content;align-items:center;">
+    							<w2:textbox id="" label="Order date" style="position:static;margin-right: 1rem;text-wrap: none;">
+    							</w2:textbox>
+    							<w2:inputCalendar id="icpStoreSearch" style="width: 150px;height: 23px;"
+    								calendarValueType="yearMonthDate">
+    							</w2:inputCalendar>
+    						</xf:group>
+    						
+    						<xf:group style="" id="" class=""><xf:trigger type="button" id="btn_searchOrder" style="width: auto;    padding-left: 32px;    padding-right: 16px;    color: #fff;    line-height: 26px;    text-indent: 0;    background: #56606b url(../..//cm/images/base/ico_search_white.png) no-repeat left 16px center;    border: 0;    border-radius: 100px;" ev:onclick="scwin.btn_searchOrder_onclick" class="">
+    							<xf:label><![CDATA[search]]></xf:label>
+    						</xf:trigger></xf:group>
+    					</xf:group>
+
+    					<xf:group style="width: 100%;display: flex;flex-wrap: wrap;" id="">
+ 
+    						<xf:group style="width: 50%;flex-shrink:0;padding-top: 1rem;margin-right: 1.5rem;" id="">
+    							<xf:group style="width: 100%;padin" id="">
+ 
+    								<xf:group
+    									style="width: 100%;display: flex;justify-content: space-between;align-items: center;margin-bottom: 1rem;" id="">
+    									<w2:textbox id="" label="Order history" style="font-size: 1rem;font-weight: bold;"></w2:textbox>
+    									<xf:group style="height: fit-content;display: flex;gap:1rem;align-items: center" id="">
+    										<w2:textbox id="" label="Total:" style=""></w2:textbox>
+    										<w2:textbox id="" label="" style="" ref="gv_order_history_total"></w2:textbox>
+    										<xf:trigger type="button" id="btnAddOrder" style="width: 80px;height: 23px;border-radius: 0.2rem;" ev:onclick="scwin.btnAddOrder_onclick">
+    											<xf:label><![CDATA[New]]></xf:label>
+    										</xf:trigger>
+    										<xf:trigger type="button" id="btnSave" style="width: 80px;height: 23px;border-radius: 0.2rem;" ev:onclick="scwin.btnSave_onclick">
+    											<xf:label><![CDATA[Save]]></xf:label>
+    										</xf:trigger>
+    									</xf:group>
+    								</xf:group>
+ 
+    							</xf:group>
+    							<xf:group style="width: 100%" id="">
+    								<w2:gridView checkAllType="false" defaultCellHeight="20" id="gvOrders" style="height: 300px;"
+    									dataList="data:dlt_orders" class="gv_order_history_total" autoFit="allColumn" rowNumLocaleRef="gv_order_history" ev:oncellclick="scwin.gvOrders_oncellclick">
+    									<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+    									<w2:header style="" id="header1">
+    										<w2:row style="" id="row1">
+    											<w2:column width="43" inputType="text" style="" id="column9" value="No"
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="95" inputType="text" style="" id="column8" value="Store Code"
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="102" inputType="text" style="" id="column7" value="Store Name"
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="107" inputType="text" style="" id="column6" value="Product &amp;nbsp;Name"
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="113" inputType="text" style="" id="column5" value="Order Code"
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="76" inputType="text" style="" id="column4" value="Order Date"
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="70" inputType="text" style="" id="column3" value="Price"
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="70" inputType="text" style="" id="column2" value="Count"
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="70" inputType="text" style="" id="column1" value="Total Price"
+    												displayMode="label">
+    											</w2:column>
+    										</w2:row>
+ 
+    									</w2:header>
+    									<w2:gBody style="" id="gBody1">
+    										<w2:row style="" id="row2">
+    											<w2:column width="43" inputType="text" style="" id="NO" value="" displayMode="label">
+    											</w2:column>
+    											<w2:column width="95" inputType="text" style="" id="STORE_CD" value=""
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="102" inputType="text" style="" id="STORE_NAME" value=""
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="107" inputType="text" style="" id="PRODUCT_NAME" value=""
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="113" inputType="text" style="" id="ORDER_CODE" value=""
+    												displayMode="label">
+    											</w2:column>
+    											<w2:column width="76" inputType="text" style="" id="ORDER_DATE" value=""
+    												displayMode="label" displayFormat="####-##-##">
+    											</w2:column>
+    											<w2:column width="70" inputType="text" style="" id="PRICE" value="" displayMode="label" mask="#,###" displayFormat="#,###">
+    											</w2:column>
+    											<w2:column width="70" inputType="text" style="" id="COUNT" value="" displayMode="label">
+    											</w2:column>
+    											<w2:column width="70" inputType="text" style="" id="TOTAL_PRICE" value=""
+    												displayMode="label" mask="#,###" displayFormat="#,###">
+    											</w2:column>
+    										</w2:row>
+    									</w2:gBody>
+    								</w2:gridView>
+    							</xf:group>
+    						</xf:group>
+    						<xf:group style="flex:1;padding-top: 1rem;" id="">
+    							<w2:textbox id="" label="New order"
+    								style="height: 23px;font-size: 1rem;font-weight: bold;margin-bottom: 1rem;">
+    							</w2:textbox>
+    							<xf:group style="width: 100%;box-sizing: border-box;padding: 1rem;border: 1px solid #8888;" id="">
+    								<xf:group tagname="table" style="width:100%;" id="grpNewOrder" class="w2tb">
+    									<w2:attributes>
+    										<w2:summary></w2:summary>
+    									</w2:attributes>
+    									<xf:group tagname="caption"></xf:group>
+    									<xf:group tagname="colgroup">
+    										<xf:group tagname="col" style="width:28.72%;"></xf:group>
+    										<xf:group tagname="col" style="width:50.00%"></xf:group>
+    									</xf:group>
+    									<xf:group tagname="tr" style="">
+    										<xf:group tagname="th" style="text-align: right;" class="w2tb_th">
+    											Store
+    											<w2:attributes>
+    												<w2:scope>row</w2:scope>
+    											</w2:attributes>
+    										</xf:group>
+    										<xf:group tagname="td" style="" class="w2tb_td">
+    											<xf:select1 id="slt_StoreAddOrder" chooseOption="false" style="width: 148px;height: 21px;"
+    												submenuSize="auto" allOption="" disabled="false" direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled"
+    												ref="" mandatory="true" ev:onchange="scwin.sltStoreAddOrder_onchange">
+    												<xf:choices>
+    													<xf:itemset nodeset="data:dlt_stores">
+    														<xf:label ref="STORE_NM"></xf:label>
+    														<xf:value ref="STORE_CD"></xf:value>
+    													</xf:itemset>
+    												</xf:choices>
+    											</xf:select1>
+    										</xf:group>
+    									</xf:group>
+    									<xf:group tagname="tr" style="">
+    										<xf:group tagname="th" style="text-align: right;" class="w2tb_th">
+    											Product
+    											<w2:attributes>
+    												<w2:scope>row</w2:scope>
+    											</w2:attributes>
+    										</xf:group>
+    										<xf:group tagname="td" style="" class="w2tb_td">
+ 
+ 
+ 
+    											<xf:group style="display: flex;width: 100%;box-sizing: border-box;gap: 1rem;" id="">
+    												<xf:input id="iptProdIdNewOrder" style="width: 144px;height: 21px;" ref="data:dlt_orders.PRODUCT_CD" mandatory="true" ev:onchange="scwin.iptProdIdNewOrder_onchange"></xf:input>
+    												<xf:trigger type="button" id="btnSelectProductForNewOrder"
+    													style="padding: 0;width: 26px;height: 26px;border-radius:0.3rem;text-indent: -9999px;background: url(../..//cm/images/base/btn_search.png) #fff no-repeat 50% 50%;" ev:onclick="scwin.btnSelectProductForNewOrder_onclick">
+    													<xf:label><![CDATA[]]></xf:label>
+    												</xf:trigger>
+    												<xf:input id="iptProductPriceNewOrder" style="width: 144px;height: 21px;" readOnly="true" ref="data:dlt_orders.PRICE" displayFormat="#,###" mandatory="true"></xf:input>
+    											</xf:group>
+    										</xf:group>
+    									</xf:group>
+    									<xf:group tagname="tr" style="">
+    										<xf:group tagname="th" style="text-align: right;" class="w2tb_th">
+    											Order&amp;nbsp;date
+    											<w2:attributes>
+    												<w2:scope>row</w2:scope>
+    											</w2:attributes>
+    										</xf:group>
+    										<xf:group tagname="td" style="" class="w2tb_td">
+    											<w2:inputCalendar id="idpAddOrder" style="width: 150px;height: 23px;"
+    												calendarValueType="yearMonthDate" readOnly="true" fixedDate="today" keepFixedDate="true" setCurrentDate="true" ref="data:dlt_orders.ORDER_DATE" mandatory="true">
+    											</w2:inputCalendar>
+    										</xf:group>
+    									</xf:group>
+    									<xf:group tagname="tr" style="">
+    										<xf:group tagname="th" style="text-align: right;" class="w2tb_th">
+    											Count
+    											<w2:attributes>
+    												<w2:scope>row</w2:scope>
+    											</w2:attributes>
+    										</xf:group>
+    										<xf:group tagname="td" style="" class="w2tb_td">
+    											<xf:input id="iptProductQuantity" style="width: 100%;height: 21px;" dataType="number" ev:onchange="scwin.iptProductQuantity_onchange" ref="data:dlt_orders.COUNT" mandatory="true"></xf:input>
+    										</xf:group>
+    									</xf:group>
+    									<xf:group tagname="tr" style="">
+    										<xf:group tagname="th" style="text-align: right;" class="w2tb_th">
+    											Total&amp;nbsp;price
+    											<w2:attributes>
+    												<w2:scope>row</w2:scope>
+    											</w2:attributes>
+    										</xf:group>
+    										<xf:group tagname="td" style="" class="w2tb_td">
+    											<w2:textbox id="txtTotalPrice" label=""
+    												style="width: 100%;height: 23px;background-color: #e9ecef;" displayFormat="#,###" ref="data:dlt_orders.TOTAL_PRICE">
+    											</w2:textbox>
+    										</xf:group>
+    									</xf:group>
+    								</xf:group>
+    							</xf:group>
+    						</xf:group>
+    					</xf:group>
+    				</w2:content>
+    				<w2:content alwaysDraw="false" style="" id="content3" src="/ui/training/TabIncome.xml">
+    				</w2:content>
+    				<w2:content alwaysDraw="false" style="box-sizing: border-box;" id="content4" src="/ui/training/TabManager.xml">
+    				</w2:content>
+    			</w2:tabControl>
+ 
+    		</xf:group>
+    		<xf:group id="popup_select"
+    			style="position: absolute;  top: 50%;  left: 50%;  transform: translate(-50%, -50%); max-width: 900px; z-index: 1000; display: none;">
+    			<xf:group id=""
+    				style="width: 100%;display: flex;justify-content: space-between;background-color: #252d3a;color: #ffff;padding: 1rem;border: 1px solid #252d3a">
+    				<w2:textbox id="" label="Popup select product" style="font-size: 1rem;"></w2:textbox>
+    				<xf:trigger id="btn_close_popup" style="width: 30px;height: 30px;border: none;color: #fff;" type="button"
+    					ev:onclick="scwin.btn_close_popup_onclick">
+    					<xf:label><![CDATA[X]]></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    			<xf:group id="" style="width: 100%;padding: 1rem;border: 1px solid #8888;border-top: none;background-color: #ffff;">
+    				<xf:group id=""
+    					style="width: 100%;display: flex;justify-content: center;align-items: center;gap:1rem;padding: 1rem 0rem;background-color: #f2f3f4;margin-bottom: 1rem;">
+    					<xf:input id="iptProdIdSearch" placeholder="Product code..." style="width: 144px;height: 21px;" mandatory="true" ref="data:dlt_products.PROD_CD" ev:onkeyup="scwin.checkProdIdLength" ev:onchange="scwin.iptProdIdSearch_onchange"></xf:input>
+    					<xf:input id="iptProductNmSearch" placeholder="Product name..." style="width: 144px;height: 21px;" readOnly="true" ref="data:dlt_products.PROD_NM"></xf:input>
+    					<xf:trigger id="btnProductSearch" style="width: auto;    padding-left: 32px;    padding-right: 16px;    color: #fff;    line-height: 26px;    text-indent: 0;    background: #56606b url(../..//cm/images/base/ico_search_white.png) no-repeat left 16px center;    border: 0;    border-radius: 100px;"
+    						type="button" ev:onclick="scwin.btnProductSearch_onclick">
+    						<xf:label><![CDATA[Search]]></xf:label>
+    					</xf:trigger>
+    				</xf:group>
+    				
+    				
+    				<xf:group style="width: 100%;height: 300px;overflow: hidden;overflow-y: auto;border-bottom: 1px solid #b3b3b3" id="">
+    					<w2:gridView checkAllType="false" defaultCellHeight="20" id="gvSelectProduct" style="height: 300px;" dataList="data:dlt_products"
+    						autoFit="allColumn" ev:oncellclick="scwin.gvSelectProduct_oncellclick">
+    						<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+    						<w2:header style="" id="header1">
+    							<w2:row style="" id="row1">
+    								<w2:column width="70" inputType="text" style="" id="column3" value="No" displayMode="label"></w2:column>
+    								<w2:column width="70" inputType="text" style="" id="column2" value="Product Code" displayMode="label"></w2:column>
+    								<w2:column width="70" inputType="text" style="" id="column1" value="Product Name" displayMode="label"></w2:column>
+ 
+    								<w2:column width="70" inputType="text" style="" id="column4" value="Product Price"
+    									displayMode="label">
+    								</w2:column>
+    							</w2:row>
+    						</w2:header>
+    						<w2:gBody style="" id="gBody1">
+    							<w2:row style="" id="row2">
+    								<w2:column width="70" inputType="text" style="" id="NO" value="" displayMode="label"></w2:column>
+    								<w2:column width="70" inputType="text" style="" id="PROD_CD" value="" displayMode="label"></w2:column>
+    								<w2:column width="70" inputType="text" style="" id="PROD_NM" value="" displayMode="label"></w2:column>
+    								<w2:column width="70" inputType="text" style="" id="PROD_PRICE" value="" displayMode="label" displayFormatter="#,###"></w2:column>
+    							</w2:row>
+    						</w2:gBody>
+    					</w2:gridView>
+    				</xf:group>
+    				<xf:group id="" style="width: 100%;display: flex;justify-content: center;align-items:center;gap: 1rem;padding: 1rem 0rem">
+    					<xf:trigger id="btnSelectProduct" style="width: 80px;height: 23px;background-color: #348fe2;color: #ffff;border: none;border-radius: 0.2rem;" type="button" ev:onclick="scwin.btnSelectProduct_onclick">
+    						<xf:label><![CDATA[Select]]></xf:label>
+    					</xf:trigger>
+    					<xf:trigger id="btn_trigger11" style="width: 80px;height: 23px;" type="button" ev:onclick="scwin.btn_trigger11_onclick">
+    						<xf:label><![CDATA[Cancel]]></xf:label>
+    					</xf:trigger>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    </body>
+</html>
